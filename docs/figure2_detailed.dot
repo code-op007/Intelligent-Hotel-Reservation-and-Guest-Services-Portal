@@ -1,0 +1,259 @@
+digraph HotelPortalDetailed {
+    graph [
+        bgcolor="#FAFBFD",
+        dpi=300,
+        rankdir=TB,
+        nodesep=0.6,
+        ranksep=0.75,
+        splines=spline,
+        fontname="Helvetica Neue, Arial, sans-serif",
+        compound=true,
+        pad="0.4"
+    ];
+    node [
+        fontname="Helvetica Neue, Arial, sans-serif",
+        fontsize=8.5,
+        shape=none,
+        margin=0
+    ];
+    edge [
+        fontname="Helvetica Neue, Arial, sans-serif",
+        fontsize=8,
+        fontcolor="#2F4A6B",
+        color="#9AA8BA",
+        penwidth=1.3,
+        labelfontname="Helvetica Neue, Arial, sans-serif",
+        labelfontsize=8,
+        labelfontcolor="#2F4A6B"
+    ];
+
+    // Access Control (Left/Top)
+    subgraph cluster_access {
+        label="  Access Control Zone  ";
+        style="rounded,filled";
+        fillcolor="#F4F8FD";
+        color="#A9C7EE";
+        fontcolor="#2F4A6B";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        roles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#EAF2FC" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>roles</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">description</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+        </TABLE>>];
+
+        permissions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#EAF2FC" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>permissions</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">code</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(100)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">description</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+        </TABLE>>];
+
+        role_permissions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#EAF2FC" STYLE="ROUNDED,DASHED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="22" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="9"><B>role_permissions</B> <FONT POINT-SIZE="7"><I>[M:N]</I></FONT></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK,FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">role_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UN (CASCADE)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK,FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">permission_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">INT UN (CASCADE)</FONT></TD></TR>
+        </TABLE>>];
+
+        user_roles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#EAF2FC" STYLE="ROUNDED,DASHED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="22" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="9"><B>user_roles</B> <FONT POINT-SIZE="7"><I>[M:N]</I></FONT></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK,FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">user_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UN (CASCADE)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK,FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">role_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">INT UN (CASCADE)</FONT></TD></TR>
+        </TABLE>>];
+
+        users [label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" COLOR="#2F4A6B" BGCOLOR="#EAF2FC" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="10"><B>users</B> <FONT POINT-SIZE="8"><B>★ Central Hub ★</B></FONT></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">username</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">email</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(100)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">password_hash</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">is_active</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">BOOLEAN (TRUE)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">last_login_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">DATETIME</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">created_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATETIME (NOW)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">updated_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">DATETIME (ON UPDATE)</FONT></TD></TR>
+        </TABLE>>];
+
+        permissions -> role_permissions [dir=both, arrowtail=teetee, arrowhead=crowodot, label="defines"];
+        roles -> role_permissions [dir=both, arrowtail=teetee, arrowhead=crowodot, label="grant"];
+        roles -> user_roles [dir=both, arrowtail=teetee, arrowhead=crowodot, label="includes"];
+        users -> user_roles [dir=both, arrowtail=teetee, arrowhead=crowodot, label="has"];
+    }
+
+    // Rooms (Top-Right)
+    subgraph cluster_rooms {
+        label="  Rooms Zone  ";
+        style="rounded,filled";
+        fillcolor="#FDF7F2";
+        color="#F7C9A5";
+        fontcolor="#7A4A25";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        room_types [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F7C9A5" BGCOLOR="#FDF1E7" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F7C9A5" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#7A4A25" POINT-SIZE="9.5"><B>room_types</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">description</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">capacity</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">TINYINT UN</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">nightly_rate</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DECIMAL(10,2)</FONT></TD></TR>
+            <TR><TD BGCOLOR="#FDF1E7" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#7A4A25" POINT-SIZE="6.5"><I>CHECK: capacity &gt; 0, nightly_rate &gt;= 0</I></FONT></TD></TR>
+        </TABLE>>];
+
+        rooms [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F7C9A5" BGCOLOR="#FDF1E7" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F7C9A5" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#7A4A25" POINT-SIZE="9.5"><B>rooms</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">room_number</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">VARCHAR(10)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">floor</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">TINYINT</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">room_type_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">is_in_service</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">BOOLEAN (TRUE)</FONT></TD></TR>
+            <TR><TD BGCOLOR="#FDF1E7" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#7A4A25" POINT-SIZE="6.5"><I>Availability calculated, not stored</I></FONT></TD></TR>
+        </TABLE>>];
+
+        room_types -> rooms [dir=both, arrowtail=teetee, arrowhead=crowodot, label="classify"];
+    }
+
+    // Guests & Bookings (Center-Right)
+    subgraph cluster_guests {
+        labeljust=l;
+        label="  Guests &amp; Bookings Zone  ";
+        style="rounded,filled";
+        fillcolor="#F4FAF6";
+        color="#A8DCC0";
+        fontcolor="#2F5B46";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        guests [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A8DCC0" BGCOLOR="#EAF7F0" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A8DCC0" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#2F5B46" POINT-SIZE="9.5"><B>guests</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK,UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">user_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">first_name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">last_name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">phone</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(20)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">address</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">created_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATETIME</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">updated_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">DATETIME (ON UPDATE)</FONT></TD></TR>
+        </TABLE>>];
+
+        reservations [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A8DCC0" BGCOLOR="#EAF7F0" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A8DCC0" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#2F5B46" POINT-SIZE="9.5"><B>reservations</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">booking_reference</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">VARCHAR(20)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">guest_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">room_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">check_in</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATE</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">check_out</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">DATE</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">rate_at_booking</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DECIMAL(10,2)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">status</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">VARCHAR(20) [Pending]</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">created_by</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FCFA"><FONT COLOR="#3B4558">created_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FCFA"><FONT COLOR="#8A94A6">DATETIME</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">updated_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATETIME (ON UPDATE)</FONT></TD></TR>
+            <TR><TD BGCOLOR="#EAF7F0" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#2F5B46" POINT-SIZE="6.5"><I>CHECK: check_out &gt; check_in; INDEX (room_id, check_in, check_out)</I></FONT></TD></TR>
+        </TABLE>>];
+
+        guests:s -> reservations:n [dir=both, arrowtail=teetee, arrowhead=crowodot, label="make"];
+    }
+
+    // Guest Services (Bottom-Right)
+    subgraph cluster_services {
+        label="  Guest Services Zone  ";
+        style="rounded,filled";
+        fillcolor="#F8F6FD";
+        color="#CDBDF0";
+        fontcolor="#4F3F7A";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        service_categories [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#CDBDF0" BGCOLOR="#F2EEFC" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#CDBDF0" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#4F3F7A" POINT-SIZE="9.5"><B>service_categories</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#3B4558">name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FBF9FE"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+        </TABLE>>];
+
+        service_requests [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#CDBDF0" BGCOLOR="#F2EEFC" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#CDBDF0" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#4F3F7A" POINT-SIZE="9.5"><B>service_requests</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#3B4558">reservation_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FBF9FE"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">category_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#3B4558">description</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FBF9FE"><FONT COLOR="#8A94A6">TEXT</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">assigned_to</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UN (SET NULL)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#3B4558">status</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FBF9FE"><FONT COLOR="#8A94A6">VARCHAR(20) [Submitted]</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">created_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATETIME</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FBF9FE"><FONT COLOR="#3B4558">updated_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FBF9FE"><FONT COLOR="#8A94A6">DATETIME (ON UPDATE)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">completed_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATETIME</FONT></TD></TR>
+            <TR><TD BGCOLOR="#F2EEFC" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#4F3F7A" POINT-SIZE="6.5"><I>CHECK: status IN (Submitted, Assigned, In Progress, Completed)</I></FONT></TD></TR>
+        </TABLE>>];
+
+        // classify connection specified with ports below
+    }
+
+    // Audit Trail (Middle-Right)
+    subgraph cluster_audit {
+        label="  Audit Trail Zone  ";
+        style="rounded,filled";
+        fillcolor="#FDF5F6";
+        color="#F2B5BE";
+        fontcolor="#7A3A44";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        audit_logs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F2B5BE" BGCOLOR="#FCEDEF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F2B5BE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#7A3A44" POINT-SIZE="9.5"><B>audit_logs</B> <FONT POINT-SIZE="7"><B>[APPEND-ONLY]</B></FONT></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">BIGINT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#3B4558">user_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDF8F9"><FONT COLOR="#8A94A6">INT UN (SET NULL)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">action</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(30)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#3B4558">entity_name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDF8F9"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">entity_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"></TD><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#3B4558">old_values</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDF8F9"><FONT COLOR="#8A94A6">JSON</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">new_values</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">JSON</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"></TD><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#3B4558">ip_address</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDF8F9"><FONT COLOR="#8A94A6">VARCHAR(45)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">created_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATETIME (NOW)</FONT></TD></TR>
+            <TR><TD BGCOLOR="#FCEDEF" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#7A3A44" POINT-SIZE="6.5"><I>INDEX (entity_name, entity_id); INDEX (user_id); INDEX (created_at)</I></FONT></TD></TR>
+        </TABLE>>];
+    }
+
+    // Callout Boxes & Legend (Top-Right)
+    subgraph cluster_callouts {
+        label="  Architecture Callouts &amp; Rules  ";
+        style="rounded,filled";
+        fillcolor="#FFFFFF";
+        color="#DDE4EE";
+        fontcolor="#3B4558";
+        fontsize=10.5;
+        penwidth=1.0;
+        margin=12;
+
+        callouts_card [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="3">
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="8.5"><B>1. Availability is calculated, not stored:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="7.5">   Computed dynamically from reservations with status IN (Pending,Confirmed,Checked-in).</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="8.5"><B>2. rate_at_booking keeps booking-date price:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="7.5">   Historical price snapshot locked at booking; future room_type rate changes do not affect it.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="8.5"><B>3. Overlap rule:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="7.5">   new_check_in &lt; existing_check_out AND new_check_out &gt; existing_check_in</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="8.5"><B>4. ON DELETE meaning:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="7.5">   CASCADE = delete linked row; RESTRICT = prevent deletion; SET NULL = keep row and clear FK.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="8.5"><B>5. audit_logs is append-only:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="7.5">   Records are never edited or deleted; maintains full history of entity mutations.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="8"><B>Crow&#39;s Foot Notation:</B> || = Exactly One,  o| = Zero or One,  &gt;o = Zero or Many</FONT></TD></TR>
+        </TABLE>>];
+    }
+
+    // Cross-cluster connections
+    users:sw -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
+    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="create"];
+    users:w -> audit_logs:nw [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="are recorded in"];
+    
+    rooms:w -> reservations:e [dir=both, arrowtail=teetee, arrowhead=crowodot, label="are booked in"];
+    reservations:se -> service_requests:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, label="have"];
+    service_categories:s -> service_requests:ne [dir=both, arrowtail=teetee, arrowhead=crowodot, label="classify"];
+    users:e -> service_requests:e [dir=both, arrowtail=teeodot, arrowhead=crowodot, headlabel="handle (assigned_to)  ", labeldistance=4.5, labelangle=35, constraint=false];
+
+    user_roles -> users [style=invis, weight=5];
+}

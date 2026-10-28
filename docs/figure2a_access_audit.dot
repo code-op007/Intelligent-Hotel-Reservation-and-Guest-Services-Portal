@@ -1,0 +1,139 @@
+digraph HotelPortalAccessControlAudit {
+    graph [
+        bgcolor="#FAFBFD",
+        dpi=300,
+        rankdir=LR,
+        nodesep=0.7,
+        ranksep=0.8,
+        splines=spline,
+        fontname="Helvetica Neue, Arial, sans-serif",
+        compound=true,
+        pad="0.5"
+    ];
+    node [
+        fontname="Helvetica Neue, Arial, sans-serif",
+        fontsize=9,
+        shape=none,
+        margin=0
+    ];
+    edge [
+        fontname="Helvetica Neue, Arial, sans-serif",
+        fontsize=8.5,
+        fontcolor="#2F4A6B",
+        color="#9AA8BA",
+        penwidth=1.3
+    ];
+
+    // Access Control Subgraph
+    subgraph cluster_access {
+        label="  Access Control Zone (RBAC)  ";
+        style="rounded,filled";
+        fillcolor="#F4F8FD";
+        color="#A9C7EE";
+        fontcolor="#2F4A6B";
+        fontsize=11.5;
+        penwidth=1.2;
+        margin=16;
+
+        permissions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="10"><B>permissions</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7.5"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#8E44AD" POINT-SIZE="7.5"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">code</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(100)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">description</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+        </TABLE>>];
+
+        roles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="10"><B>roles</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7.5"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#8E44AD" POINT-SIZE="7.5"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">description</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+        </TABLE>>];
+
+        role_permissions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#EAF2FC" STYLE="ROUNDED,DASHED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>role_permissions</B> <FONT POINT-SIZE="7.5"><I>[M:N]</I></FONT></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7.5"><B>[PK,FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">role_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UN (CASCADE)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#C0392B" POINT-SIZE="7.5"><B>[PK,FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">permission_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">INT UN (CASCADE)</FONT></TD></TR>
+        </TABLE>>];
+
+        user_roles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#EAF2FC" STYLE="ROUNDED,DASHED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>user_roles</B> <FONT POINT-SIZE="7.5"><I>[M:N]</I></FONT></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7.5"><B>[PK,FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">user_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UN (CASCADE)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#C0392B" POINT-SIZE="7.5"><B>[PK,FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">role_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">INT UN (CASCADE)</FONT></TD></TR>
+        </TABLE>>];
+
+        users [label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" COLOR="#2F4A6B" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="28" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="10.5"><B>users</B> <FONT POINT-SIZE="8.5"><B>★ Central Auth Hub ★</B></FONT></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7.5"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#8E44AD" POINT-SIZE="7.5"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">username</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#8E44AD" POINT-SIZE="7.5"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">email</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(100)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#27AE60" POINT-SIZE="7.5"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">password_hash</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7.5"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">is_active</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">BOOLEAN (TRUE)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">last_login_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">DATETIME</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7.5"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">created_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATETIME (NOW)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#27AE60" POINT-SIZE="7.5"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">updated_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">DATETIME (ON UPDATE)</FONT></TD></TR>
+        </TABLE>>];
+
+        permissions:e -> role_permissions:w [dir=both, arrowtail=teetee, arrowhead=crowodot, label="defines"];
+        roles:e -> role_permissions:w [dir=both, arrowtail=teetee, arrowhead=crowodot, label="grant"];
+        roles:e -> user_roles:w [dir=both, arrowtail=teetee, arrowhead=crowodot, label="includes"];
+        users:w -> user_roles:e [dir=both, arrowtail=teetee, arrowhead=crowodot, label="has"];
+    }
+
+    // Right Side: Audit Trail Zone
+    subgraph cluster_audit {
+        label="  Audit Trail Zone  ";
+        style="rounded,filled";
+        fillcolor="#FDF5F6";
+        color="#F2B5BE";
+        fontcolor="#7A3A44";
+        fontsize=11.5;
+        penwidth=1.2;
+        margin=16;
+
+        audit_logs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F2B5BE" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F2B5BE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="28" COLSPAN="3"><FONT COLOR="#7A3A44" POINT-SIZE="10.5"><B>audit_logs</B> <FONT POINT-SIZE="8"><B>[APPEND-ONLY]</B></FONT></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7.5"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">BIGINT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#2980B9" POINT-SIZE="7.5"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#3B4558">user_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDF8F9"><FONT COLOR="#8A94A6">INT UN (SET NULL)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7.5"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">action</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(30)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#27AE60" POINT-SIZE="7.5"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#3B4558">entity_name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDF8F9"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">entity_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"></TD><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#3B4558">old_values</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDF8F9"><FONT COLOR="#8A94A6">JSON</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">new_values</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">JSON</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"></TD><TD ALIGN="LEFT" BGCOLOR="#FDF8F9"><FONT COLOR="#3B4558">ip_address</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDF8F9"><FONT COLOR="#8A94A6">VARCHAR(45)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7.5"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">created_at</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DATETIME (NOW)</FONT></TD></TR>
+            <TR><TD BGCOLOR="#FCEDEF" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#7A3A44" POINT-SIZE="7"><I>INDEX (entity_name, entity_id); INDEX (user_id); INDEX (created_at)</I></FONT></TD></TR>
+        </TABLE>>];
+    }
+
+    subgraph cluster_callouts {
+        label="  Architecture Callouts: Access Control &amp; Audit Trail  ";
+        style="rounded,filled";
+        fillcolor="#FFFFFF";
+        color="#DDE4EE";
+        fontcolor="#3B4558";
+        fontsize=11;
+        penwidth=1.0;
+        margin=16;
+
+        callouts_card [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="5">
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>1. Role-Based Access Control Architecture (RBAC):</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="8.5">   Users map to Roles (M:N via user_roles); Roles map to Permissions (M:N via role_permissions).</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>2. Role Separation &amp; Least Privilege:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="8.5">   • <B>guest</B>: view personal profile, view available rooms, book stays, submit service requests.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="8.5">   • <B>reception_staff</B>: check-in guests, update reservations, assign staff to service tickets.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="8.5">   • <B>administrator</B>: full system control, manage room rates, manage roles, audit inspection.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>3. Foreign Key ON DELETE Actions:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="8.5">   • Junction tables (user_roles, role_permissions) use CASCADE.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="8.5">   • audit_logs.user_id uses SET NULL: deleting an account preserves immutable audit logs.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>4. Append-Only Audit Trail Ledger:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="8.5">   audit_logs is append-only (no updates/deletions). Stores before/after JSON states.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>5. Polymorphic Entity Scope:</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="8.5">   (entity_name + entity_id) records changes across any table without separate log tables.</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="9"><B>Crow&#39;s Foot Notation:</B> || = Exactly One,  o| = Zero or One,  &gt;o = Zero or Many</FONT></TD></TR>
+        </TABLE>>];
+    }
+
+    // Cross connection
+    users:e -> audit_logs:w [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="are recorded in", minlen=2];
+    callouts_card -> audit_logs [style=invis];
+}

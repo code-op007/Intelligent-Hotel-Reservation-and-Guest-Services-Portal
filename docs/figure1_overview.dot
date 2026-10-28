@@ -1,0 +1,192 @@
+digraph HotelPortalOverview {
+    graph [
+        bgcolor="#FAFBFD",
+        dpi=300,
+        rankdir=TB,
+        nodesep=0.7,
+        ranksep=0.8,
+        splines=spline,
+        fontname="Helvetica Neue, Arial, sans-serif",
+        compound=true,
+        pad="0.5"
+    ];
+    node [
+        fontname="Helvetica Neue, Arial, sans-serif",
+        fontsize=9.5,
+        shape=none,
+        margin=0
+    ];
+    edge [
+        fontname="Helvetica Neue, Arial, sans-serif",
+        fontsize=8.5,
+        fontcolor="#2F4A6B",
+        color="#9AA8BA",
+        penwidth=1.3
+    ];
+
+    // Access Control Zone
+    subgraph cluster_access {
+        label="  Access Control Zone  ";
+        style="rounded,filled";
+        fillcolor="#F4F8FD";
+        color="#A9C7EE";
+        fontcolor="#2F4A6B";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        roles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="160"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>roles</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#5A6B82" POINT-SIZE="8">guest, reception_staff, administrator</FONT></TD></TR>
+        </TABLE>>];
+
+        permissions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="130"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>permissions</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#5A6B82" POINT-SIZE="8">capability tokens</FONT></TD></TR>
+        </TABLE>>];
+
+        role_permissions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#EAF2FC" STYLE="ROUNDED,DASHED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="22" WIDTH="130"><FONT COLOR="#2F4A6B" POINT-SIZE="8.5"><B>role_permissions</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="18"><FONT COLOR="#5A6B82" POINT-SIZE="7"><I>«Junction M:N»</I></FONT></TD></TR>
+        </TABLE>>];
+
+        user_roles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A9C7EE" BGCOLOR="#EAF2FC" STYLE="ROUNDED,DASHED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="22" WIDTH="130"><FONT COLOR="#2F4A6B" POINT-SIZE="8.5"><B>user_roles</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="18"><FONT COLOR="#5A6B82" POINT-SIZE="7"><I>«Junction M:N»</I></FONT></TD></TR>
+        </TABLE>>];
+
+        users [label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" COLOR="#2F4A6B" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="28" WIDTH="160"><FONT COLOR="#2F4A6B" POINT-SIZE="10"><B>users</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="24"><FONT COLOR="#2F4A6B" POINT-SIZE="8"><B>★ Central Auth Hub ★</B></FONT></TD></TR>
+        </TABLE>>];
+
+        permissions -> role_permissions [dir=both, arrowtail=teetee, arrowhead=crowodot, label="defines"];
+        roles -> role_permissions [dir=both, arrowtail=teetee, arrowhead=crowodot, label="grant"];
+        roles -> user_roles [dir=both, arrowtail=teetee, arrowhead=crowodot, label="includes"];
+        users -> user_roles [dir=both, arrowtail=teetee, arrowhead=crowodot, label="has"];
+    }
+
+    // Rooms Zone
+    subgraph cluster_rooms {
+        label="  Rooms Zone  ";
+        style="rounded,filled";
+        fillcolor="#FDF7F2";
+        color="#F7C9A5";
+        fontcolor="#7A4A25";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        room_types [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F7C9A5" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F7C9A5" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="130"><FONT COLOR="#7A4A25" POINT-SIZE="9.5"><B>room_types</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#7A4A25" POINT-SIZE="8">Rates &amp; Capacity</FONT></TD></TR>
+        </TABLE>>];
+
+        rooms [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F7C9A5" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F7C9A5" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="130"><FONT COLOR="#7A4A25" POINT-SIZE="9.5"><B>rooms</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#7A4A25" POINT-SIZE="8">Physical Inventory</FONT></TD></TR>
+        </TABLE>>];
+
+        room_types -> rooms [dir=both, arrowtail=teetee, arrowhead=crowodot, label="classify"];
+    }
+
+    // Guests & Bookings Zone
+    subgraph cluster_guests {
+        labeljust=l;
+        label="  Guests &amp; Bookings Zone  ";
+        style="rounded,filled";
+        fillcolor="#F4FAF6";
+        color="#A8DCC0";
+        fontcolor="#2F5B46";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        guests [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A8DCC0" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A8DCC0" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="130"><FONT COLOR="#2F5B46" POINT-SIZE="9.5"><B>guests</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#2F5B46" POINT-SIZE="8">1:1 Profile Details</FONT></TD></TR>
+        </TABLE>>];
+
+        reservations [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#A8DCC0" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A8DCC0" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="150"><FONT COLOR="#2F5B46" POINT-SIZE="9.5"><B>reservations</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#2F5B46" POINT-SIZE="8">Stay Dates &amp; Snapshot</FONT></TD></TR>
+        </TABLE>>];
+
+        guests:s -> reservations:n [dir=both, arrowtail=teetee, arrowhead=crowodot, label="make"];
+    }
+
+    // Guest Services Zone
+    subgraph cluster_services {
+        label="  Guest Services Zone  ";
+        style="rounded,filled";
+        fillcolor="#F8F6FD";
+        color="#CDBDF0";
+        fontcolor="#4F3F7A";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        service_categories [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#CDBDF0" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#CDBDF0" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="130"><FONT COLOR="#4F3F7A" POINT-SIZE="9.5"><B>service_categories</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#4F3F7A" POINT-SIZE="8">Laundry, Cleaning, etc.</FONT></TD></TR>
+        </TABLE>>];
+
+        service_requests [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#CDBDF0" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#CDBDF0" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="130"><FONT COLOR="#4F3F7A" POINT-SIZE="9.5"><B>service_requests</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#4F3F7A" POINT-SIZE="8">Service Tickets</FONT></TD></TR>
+        </TABLE>>];
+
+        service_categories -> service_requests [dir=both, arrowtail=teetee, arrowhead=crowodot, label="classify"];
+    }
+
+    // Audit Trail Zone
+    subgraph cluster_audit {
+        label="  Audit Trail Zone  ";
+        style="rounded,filled";
+        fillcolor="#FDF5F6";
+        color="#F2B5BE";
+        fontcolor="#7A3A44";
+        fontsize=11;
+        penwidth=1.2;
+        margin=14;
+
+        audit_logs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F2B5BE" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F2B5BE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" WIDTH="150"><FONT COLOR="#7A3A44" POINT-SIZE="9.5"><B>audit_logs</B></FONT></TD></TR>
+            <TR><TD ALIGN="CENTER" HEIGHT="22"><FONT COLOR="#7A3A44" POINT-SIZE="8"><B>«Append-Only Ledger»</B></FONT></TD></TR>
+        </TABLE>>];
+    }
+
+    // Legend & Architecture Callouts Card
+    subgraph cluster_callouts {
+        label="  System Legend &amp; Architecture Notes  ";
+        style="rounded,filled";
+        fillcolor="#FFFFFF";
+        color="#DDE4EE";
+        fontcolor="#3B4558";
+        fontsize=10;
+        penwidth=1.0;
+        margin=12;
+
+        callouts_card [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="3">
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="8.5"><B>■ Access Control</B></FONT></TD>
+                <TD ALIGN="LEFT"><FONT COLOR="#7A4A25" POINT-SIZE="8.5"><B>■ Rooms</B></FONT></TD>
+                <TD ALIGN="LEFT"><FONT COLOR="#2F5B46" POINT-SIZE="8.5"><B>■ Guests &amp; Bookings</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT COLOR="#4F3F7A" POINT-SIZE="8.5"><B>■ Guest Services</B></FONT></TD>
+                <TD ALIGN="LEFT"><FONT COLOR="#7A3A44" POINT-SIZE="8.5"><B>■ Audit Trail</B></FONT></TD>
+                <TD ALIGN="LEFT"><FONT COLOR="#5A6B82" POINT-SIZE="8.5"><B>╌╌ Junction Table</B></FONT></TD></TR>
+            <TR><TD COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#555555" POINT-SIZE="7.5"><B>Note:</B> audit_logs records changes to every table (entity_name + entity_id)</FONT></TD></TR>
+            <TR><TD COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#2F4A6B" POINT-SIZE="7.5"><B>Crow&#39;s Foot:</B> || = Exactly One,  o| = Zero or One,  &gt;o = Zero or Many</FONT></TD></TR>
+        </TABLE>>];
+    }
+
+    // Cross-cluster connections
+    users:sw -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
+    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="create"];
+    rooms:w -> reservations:e [dir=both, arrowtail=teetee, arrowhead=crowodot, label="are booked in"];
+    users:w -> audit_logs:nw [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="are recorded in"];
+    
+    users:e -> service_requests:se [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="handle (assigned_to)", constraint=false];
+    reservations:s -> service_requests:w [dir=both, arrowtail=teetee, arrowhead=crowodot, label="have"];
+
+    user_roles -> users [style=invis, weight=5];
+}
