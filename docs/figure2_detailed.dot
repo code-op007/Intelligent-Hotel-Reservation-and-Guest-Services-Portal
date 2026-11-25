@@ -246,8 +246,8 @@ digraph HotelPortalDetailed {
     }
 
     // Cross-cluster connections
-    users:sw -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
-    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="create"];
+    users:se -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
+    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, label="create"];
     users:w -> audit_logs:nw [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="are recorded in"];
     
     rooms:w -> reservations:e [dir=both, arrowtail=teetee, arrowhead=crowodot, label="are booked in"];

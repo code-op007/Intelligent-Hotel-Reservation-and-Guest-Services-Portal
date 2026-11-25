@@ -227,8 +227,8 @@ def build_figure1_dot():
     }
 
     // Cross-cluster connections
-    users:sw -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
-    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="create"];
+    users:se -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
+    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, label="create"];
     rooms:w -> reservations:e [dir=both, arrowtail=teetee, arrowhead=crowodot, label="are booked in"];
     users:w -> audit_logs:nw [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="are recorded in"];
     
@@ -413,28 +413,41 @@ def build_figure2b_dot():
         labelfontcolor="#2F4A6B"
     ];
 
-    // Left Column: User Context & Guest Services
-    subgraph cluster_auth_ref {
-        label="  Authentication Context  ";
+    // Column 1: Rooms Inventory
+    subgraph cluster_rooms {
+        label="  Rooms Inventory Zone  ";
         style="rounded,filled";
-        fillcolor="#F4F8FD";
-        color="#A9C7EE";
-        fontcolor="#2F4A6B";
+        fillcolor="#FDF7F2";
+        color="#F7C9A5";
+        fontcolor="#7A4A25";
         fontsize=11;
         penwidth=1.2;
         margin=14;
 
-        users [label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" COLOR="#2F4A6B" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
-            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>users</B> <FONT POINT-SIZE="7.5"><B>★ Auth Hub ★</B></FONT></FONT></TD></TR>
+        room_types [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F7C9A5" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F7C9A5" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#7A4A25" POINT-SIZE="9.5"><B>room_types</B></FONT></TD></TR>
             <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">username</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">email</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(100)</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">is_active</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">BOOLEAN (TRUE)</FONT></TD></TR>
-            <TR><TD BGCOLOR="#EAF2FC" STYLE="ROUNDED" COLSPAN="3" ALIGN="CENTER" HEIGHT="18"><FONT COLOR="#2F4A6B" POINT-SIZE="7"><I>Partial view - full table in Figure 2A</I></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">description</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">capacity</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">TINYINT UN</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">nightly_rate</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DECIMAL(10,2)</FONT></TD></TR>
+            <TR><TD BGCOLOR="#FDF1E7" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#7A4A25" POINT-SIZE="6.5"><I>CHECK: capacity &gt; 0, nightly_rate &gt;= 0</I></FONT></TD></TR>
         </TABLE>>];
+
+        rooms [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F7C9A5" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#F7C9A5" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#7A4A25" POINT-SIZE="9.5"><B>rooms</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">room_number</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">VARCHAR(10)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">floor</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">TINYINT</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">room_type_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">is_in_service</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">BOOLEAN (TRUE)</FONT></TD></TR>
+            <TR><TD BGCOLOR="#FDF1E7" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#7A4A25" POINT-SIZE="6.5"><I>Availability calculated, not stored</I></FONT></TD></TR>
+        </TABLE>>];
+
+        room_types -> rooms [dir=both, arrowtail=teetee, arrowhead=crowodot, label="classify"];
     }
 
-    // Center Column: Guests & Bookings
+    // Column 2: Guests & Bookings
     subgraph cluster_guests {
         labeljust=l;
         label="  Guests &amp; Bookings Zone  ";
@@ -477,41 +490,27 @@ def build_figure2b_dot():
         guests:s -> reservations:n [dir=both, arrowtail=teetee, arrowhead=crowodot, label="make"];
     }
 
-    // Right Column: Rooms Inventory
-    subgraph cluster_rooms {
-        label="  Rooms Inventory Zone  ";
+    // Column 3: User Context & Guest Services
+    subgraph cluster_auth_ref {
+        label="  Authentication Context  ";
         style="rounded,filled";
-        fillcolor="#FDF7F2";
-        color="#F7C9A5";
-        fontcolor="#7A4A25";
+        fillcolor="#F4F8FD";
+        color="#A9C7EE";
+        fontcolor="#2F4A6B";
         fontsize=11;
         penwidth=1.2;
         margin=14;
 
-        room_types [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F7C9A5" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
-            <TR><TD BGCOLOR="#F7C9A5" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#7A4A25" POINT-SIZE="9.5"><B>room_types</B></FONT></TD></TR>
+        users [label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" COLOR="#2F4A6B" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
+            <TR><TD BGCOLOR="#A9C7EE" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="26" COLSPAN="3"><FONT COLOR="#2F4A6B" POINT-SIZE="9.5"><B>users</B> <FONT POINT-SIZE="7.5"><B>★ Auth Hub ★</B></FONT></FONT></TD></TR>
             <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">name</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">description</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(255)</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">capacity</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">TINYINT UN</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">nightly_rate</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">DECIMAL(10,2)</FONT></TD></TR>
-            <TR><TD BGCOLOR="#FDF1E7" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#7A4A25" POINT-SIZE="6.5"><I>CHECK: capacity &gt; 0, nightly_rate &gt;= 0</I></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">username</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">VARCHAR(50)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">email</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">VARCHAR(100)</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#F8FAFD"><FONT COLOR="#3B4558">is_active</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#F8FAFD"><FONT COLOR="#8A94A6">BOOLEAN (TRUE)</FONT></TD></TR>
+            <TR><TD BGCOLOR="#EAF2FC" STYLE="ROUNDED" COLSPAN="3" ALIGN="CENTER" HEIGHT="18"><FONT COLOR="#2F4A6B" POINT-SIZE="7"><I>Partial view &#8211; full table in Figure 2A</I></FONT></TD></TR>
         </TABLE>>];
-
-        rooms [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#F7C9A5" BGCOLOR="#FFFFFF" STYLE="ROUNDED">
-            <TR><TD BGCOLOR="#F7C9A5" STYLE="ROUNDED" ALIGN="CENTER" HEIGHT="24" COLSPAN="3"><FONT COLOR="#7A4A25" POINT-SIZE="9.5"><B>rooms</B></FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#C0392B" POINT-SIZE="7"><B>[PK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558"><B>id</B></FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">INT UNSIGNED</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#8E44AD" POINT-SIZE="7"><B>[UQ]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">room_number</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">VARCHAR(10)</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">floor</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">TINYINT</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#2980B9" POINT-SIZE="7"><B>[FK]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FDFBF9"><FONT COLOR="#3B4558">room_type_id</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FDFBF9"><FONT COLOR="#8A94A6">INT UN (RESTRICT)</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#27AE60" POINT-SIZE="7"><B>[NN]</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#FFFFFF"><FONT COLOR="#3B4558">is_in_service</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#FFFFFF"><FONT COLOR="#8A94A6">BOOLEAN (TRUE)</FONT></TD></TR>
-            <TR><TD BGCOLOR="#FDF1E7" COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#7A4A25" POINT-SIZE="6.5"><I>Availability calculated, not stored</I></FONT></TD></TR>
-        </TABLE>>];
-
-        room_types -> rooms [dir=both, arrowtail=teetee, arrowhead=crowodot, label="classify"];
     }
 
-    // Bottom Column: Guest Services
     subgraph cluster_services {
         label="  Guest Services Zone  ";
         style="rounded,filled";
@@ -545,7 +544,7 @@ def build_figure2b_dot():
         // classify connection specified with ports below
     }
 
-    // Callouts & Rules Box
+    // Column 4: Architecture Callouts
     subgraph cluster_callouts {
         label="  Architecture Callouts: Operations &amp; Bookings  ";
         style="rounded,filled";
@@ -570,13 +569,12 @@ def build_figure2b_dot():
     }
 
     // Connections:
-    users:sw -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
-    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="create"];
-    rooms:w -> reservations:e [dir=both, arrowtail=teetee, arrowhead=crowodot, label="are booked in"];
-    
-    reservations:se -> service_requests:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, label="have"];
-    service_categories:s -> service_requests:ne [dir=both, arrowtail=teetee, arrowhead=crowodot, label="classify"];
-    users:e -> service_requests:e [dir=both, arrowtail=teeodot, arrowhead=crowodot, headlabel="handle (assigned_to)  ", labeldistance=4.5, labelangle=35, constraint=false];
+    rooms:e -> reservations:w [dir=both, arrowtail=teetee, arrowhead=crowodot, label="are booked in"];
+    users:w -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
+    users:sw -> reservations:ne [dir=both, arrowtail=teetee, arrowhead=crowodot, label="create"];
+    service_categories:s -> service_requests:n [dir=both, arrowtail=teetee, arrowhead=crowodot, label="classify"];
+    users:e -> service_requests:e [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="handle (assigned_to)"];
+    reservations:e -> service_requests:w [dir=both, arrowtail=teetee, arrowhead=crowodot, label="have"];
 }
 """
 
@@ -830,8 +828,8 @@ def build_figure2_dot():
     }
 
     // Cross-cluster connections
-    users:sw -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
-    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="create"];
+    users:se -> guests:e [dir=both, arrowtail=teetee, arrowhead=teeodot, label="own"];
+    users:s -> reservations:nw [dir=both, arrowtail=teetee, arrowhead=crowodot, label="create"];
     users:w -> audit_logs:nw [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="are recorded in"];
     
     rooms:w -> reservations:e [dir=both, arrowtail=teetee, arrowhead=crowodot, label="are booked in"];
